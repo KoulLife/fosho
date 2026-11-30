@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fosho-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fosho
+      POSTGRES_PASSWORD: fosho_dev_password
+      POSTGRES_DB: fosho
+      TZ: Asia/Seoul
+    ports:
+      - "5432:5432"
+    volumes:
+      - fosho_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fosho -d fosho"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fosho_pgdata:

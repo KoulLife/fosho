@@ -1,0 +1,29 @@
+[project]
+name = "fosho-backend"
+version = "0.1.0"
+description = "Fosho personal finance backend (Korea-focused, FastAPI + PostgreSQL)"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.15.2",
+    "apscheduler>=3.11.0",
+    "email-validator>=2.2.0",
+    "fastapi>=0.115.12",
+    "httpx>=0.28.1",
+    "openpyxl>=3.1.5",
+    "psycopg[binary]>=3.2.6",
+    "pydantic-settings>=2.8.1",
+    "pyjwt>=2.10.1",
+    "python-multipart>=0.0.20",
+    "sqlalchemy>=2.0.40",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-asyncio>=0.26.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
